@@ -1,2 +1,11 @@
-# Album-Review-Analysis-2
+# 8/5/25 edit
+ 
+  This project was originally completed as the final project for my first coding course as an MS student at the University of Chicago. Here, I revise my code as an exercise to showcase the improved coding practices I've learned since then.
 
+# Analysis of Robert Christgau's Album Reviews
+  
+  Using BeautifulSoup, I scraped ~17000 album reviews and grades given by Robert Christgau, the "Dean of American rock critics." Using this data, I tested two suspicions that I had about Christgau's reviews. Firstly, I believe Christgau has become progressively gentler with his album grading as he's been getting older. Secondly, because Christgau's reviews are so vernacularly complex and full of esoteric references, I believe that it is often impossible to guess how he felt about an album simply from the text of the review.
+
+  To examine the first suspicion, I tested the null hypothesis that there is no significant trend in the average album grade over the ~60-year period he has been reviewing albums. I found a 0.68 (moderate to strong) correlation between album year and grade, supporting my suspicion that his grades have inflated over the years. I also ran a Tau test to measure the ordinal association between album year and grade. The resulting p-value was less than 0.05, so I rejected the null hypothesis at the 5% confidence interval. In other words, our data confirms our original suspicion that Christgau has gotten more lenient in his album grading over the years. However, we can only speculate about the cause(s). See AgeAnalysis.ipynb for the related code and in-depth analysis.
+    
+  To examine the second suspicion, I trained AutoKeras' TextRegressor on a training set of Christgau's reviews to predict, on a validation set, the grade of an album from the text of the review. I measured the R^2 of the grades predicted by AutoKeras vs. the actual grades in the validation set and found no statistically significant positive relationship between the two. In other words, my original suspicion that it is extremely difficult to predict the letter grade of an album from the written review seems true. However, a more sophisticated NLP model, or perhaps simply a reader more versed in American rock music history, could do so. See SentimentAnalysis.ipynb for the related code and in-depth analysis.
